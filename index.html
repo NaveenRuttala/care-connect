@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CareConnect</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+
+<video autoplay muted loop playsinline id="bg-video">
+    <source src="background.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+<div id="video-overlay"></div>
+
+<header>
+  <h1 onclick="showMainPage()" style="cursor: pointer;">CareConnect</h1>
+  <p>Trusted Help for Your Parents at Home</p>
+</header>
+
+<nav id="mainNav" style="display:none;">
+  <a href="#" onclick="showMainPage()">Home</a>
+  <a href="#" onclick="showProfile()">Profile</a>
+  <a href="#" onclick="showOrders()">Orders</a>
+  <a href="#" onclick="logout()">Logout</a>
+</nav>
+
+<div class="container login-container-style" id="loginSection">
+  <h2>Login with Mobile Number</h2>
+  <input type="text" id="phone" placeholder="Enter 10-digit mobile number">
+  <button onclick="sendOTP()">Get OTP</button>
+  <div id="otpBox" style="display:none;">
+    <input type="text" id="otp" placeholder="Enter OTP">
+    <button onclick="verifyOTP()">Verify OTP</button>
+  </div>
+  <p id="loginMessage"></p>
+</div>
+
+<div class="container" id="mainPage" style="display:none;">
+  <h2>Select Help Category</h2>
+  <div class="card-grid" id="categoryList"></div>
+  <div class="agent-section" id="agentSection" style="display:none;">
+    <h3>Available Agents</h3>
+    <div class="agent-list" id="agentList"></div>
+  </div>
+</div>
+
+<div class="container" id="bookingFormSection" style="display:none;">
+  <h3>Enter Details for Booking</h3>
+  
+  <label for="parentName">Parent's Name</label>
+  <input type="text" id="parentName" placeholder="Parent's Name">
+  
+  <label for="parentAddress">Parent's Main Address / Area</label>
+  <textarea id="parentAddress" placeholder="e.g., Anna Nagar, Near Post Office"></textarea>
+  
+  <button id="locationBtn" class="location-button" onclick="getCurrentLocation()">📍 Use My Current Location</button>
+  <p id="locationMessage" class="location-message-style"></p>
+  
+  <label for="parentFlat">Flat / House No., Building Name</label>
+  <input type="text" id="parentFlat" placeholder="e.g., Flat 2B, Sunshine Apartments">
+  
+  <label for="parentLandmark">Landmark</label>
+  <input type="text" id="parentLandmark" placeholder="e.g., Opposite to City Bank">
+  
+  <label for="nriName">Your Name (Booker)</label>
+  <input type="text" id="nriName" placeholder="Your Name">
+
+  <label for="nriContact">Your Contact Number or Email</label>
+  <input type="text" id="nriContact" placeholder="Your Contact Number or Email">
+  
+  <div id="categorySpecificDetails"></div>
+  
+  <button onclick="generateInvoice()">Confirm Booking & Send Details</button>
+</div>
+
+<div class="container" id="invoiceSection" style="display:none;">
+  <h3>Booking Complete!</h3>
+  <p id="invoiceDetails"></p>
+  <p style="color:green; font-weight: bold;">
+    Agent booked successfully. A simulated SMS with location has been sent to the Agent and a confirmation to you.
+  </p>
+</div>
+
+<div class="container" id="profileSection" style="display:none;">
+    <h2>My Profile</h2>
+    <label for="profileName">Your Name:</label>
+    <input type="text" id="profileName" placeholder="Enter your full name">
+    <label for="profileEmail">Your Email:</label>
+    <input type="email" id="profileEmail" placeholder="Enter your email address">
+    <label for="profileMobile">Your Mobile Number:</label>
+    <input type="text" id="profileMobile" placeholder="Enter your mobile number" disabled>
+    <button onclick="alert('Profile details saved!')">Save Details</button>
+</div>
+
+<div class="container" id="ordersSection" style="display:none;">
+    <h2>My Orders</h2>
+    <div id="ordersList"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
